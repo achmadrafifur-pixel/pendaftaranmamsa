@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPDB MA Muhammadiyah 01 Karangasem Paciran Lamongan</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIABEL CSS & RESET --- */
+        :root {
+            --primary-green: #006341; /* Hijau Muhammadiyah */
+            --dark-green: #004d32;
+            --accent-gold: #D4AF37;
+            --light-gold: #F4E5B2;
+            --text-dark: #1f2937;
+            --text-gray: #6b7280;
+            --bg-light: #f9fafb;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --radius: 0.5rem;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; color: var(--text-dark); background-color: var(--bg-light); line-height: 1.6; overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; height: auto; display: block; object-fit: cover; }
+
+        /* --- KOMPONEN UI --- */
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
+
+        .btn {
+            display: inline-block; padding: 0.75rem 1.5rem; border-radius: var(--radius);
+            font-weight: 600; transition: all 0.3s ease; cursor: pointer; border: none; font-size: 1rem;
+        }
+        .btn-primary { background-color: var(--primary-green); color: var(--white); border: 2px solid var(--primary-green); }
+        .btn-primary:hover { background-color: var(--dark-green); border-color: var(--dark-green); transform: translateY(-2px); }
+        .btn-outline { background-color: transparent; color: var(--primary-green); border: 2px solid var(--primary-green); }
+        .btn-outline:hover { background-color: var(--primary-green); color: var(--white); }
+
+        .section-title { text-align: center; margin-bottom: 3rem; }
+        .section-title h2 { font-size: 2.25rem; color: var(--primary-green); margin-bottom: 0.5rem; position: relative; display: inline-block; }
+        .section-title h2::after { content: ''; display: block; width: 60px; height: 3px; background-color: var(--accent-gold); margin: 0.5rem auto 0; border-radius: 2px; }
+        .section-title p { color: var(--text-gray); }
+
+        /* --- HEADER & NAV --- */
+        header { background-color: var(--white); box-shadow: var(--shadow); position: fixed; width: 100%; top: 0; z-index: 1000; transition: all 0.3s ease; }
+        nav { display: flex; justify-content: space-between; align-items: center; height: 80px; }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary-green); display: flex; align-items: center; gap: 10px; }
+        .logo i { color: var(--accent-gold); }
+        .nav-links { display: flex; gap: 2rem; }
+        .nav-links a { font-weight: 500; color: var(--text-dark); transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary-green); }
+        .mobile-menu-btn { display: none; font-size: 1.5rem; color: var(--primary-green); cursor: pointer; }
+
+        /* --- HERO SECTION --- */
+        #home { height: 100vh; background: linear-gradient(rgba(0, 99, 65, 0.85), rgba(0, 77, 50, 0.85)), url('https://picsum.photos/seed/maislamic/1920/1080'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--white); padding-top: 80px; }
+        .hero-content { max-width: 800px; animation: fadeInUp 1s ease-out; }
+        .hero-content h1 { font-size: 3rem; margin-bottom: 1rem; line-height: 1.2; }
+        .hero-content p { font-size: 1.25rem; margin-bottom: 2rem; color: var(--light-gold); }
+
+        /* --- TENTANG SEKOLAH --- */
+        #tentang { padding: 5rem 0; }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .about-img { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); border-bottom: 5px solid var(--accent-gold); height: 400px; }
+        .about-img img { width: 100%; height: 100%; object-fit: cover; }
+        .about-text h3 { font-size: 1.75rem; color: var(--primary-green); margin-bottom: 1rem; }
+        .visi-misi { margin-top: 2rem; background: var(--white); padding: 1.5rem; border-radius: var(--radius); box-shadow: var(--shadow); border-left: 4px solid var(--accent-gold); }
+
+        /* --- INFORMASI PENDAFTARAN --- */
+        #info { background-color: var(--white); padding: 5rem 0; }
+        .info-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .info-card { background: var(--bg-light); padding: 2rem; border-radius: var(--radius); box-shadow: var(--shadow); transition: transform 0.3s ease; text-align: center; }
+        .info-card:hover { transform: translateY(-5px); }
+        .info-icon { font-size: 2.5rem; color: var(--primary-green); margin-bottom: 1rem; }
+        .info-card h3 { margin-bottom: 1rem; color: var(--dark-green); }
+        .info-list { text-align: left; margin-top: 1rem; }
+        .info-list li { margin-bottom: 0.5rem; display: flex; align-items: flex-start; gap: 10px; }
+        .info-list li i { color: var(--accent-gold); margin-top: 4px; }
+
+        /* --- GALERI --- */
+        #galeri { padding: 5rem 0; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+        .gallery-item { position: relative; overflow: hidden; border-radius: var(--radius); height: 250px; cursor: pointer; box-shadow: var(--shadow); }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-caption {
+            position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0, 99, 65, 0.8);
+            color: white; padding: 0.5rem 1rem; font-size: 0.9rem; transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        .gallery-item:hover .gallery-caption { transform: translateY(0); }
+
+        /* --- FORMULIR PENDAFTARAN --- */
+        #daftar { padding: 5rem 0; background: linear-gradient(135deg, #fdfbf7 0%, #fff 100%); }
+        .form-container { background: var(--white); padding: 3rem; border-radius: var(--radius); box-shadow: var(--shadow); max-width: 800px; margin: 0 auto; border-top: 5px solid var(--primary-green); }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+        .form-control { width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: var(--radius); font-family: inherit; transition: border-color 0.3s; }
+        .form-control:focus { outline: none; border-color: var(--primary-green); box-shadow: 0 0 0 3px rgba(0, 99, 65, 0.1); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+        /* --- KONTAK --- */
+        #kontak { background-color: var(--primary-green); color: var(--white); padding: 5rem 0; }
+        .contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+        .contact-info h3 { color: var(--accent-gold); margin-bottom: 1.5rem; }
+        .contact-item { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; font-size: 1.1rem; }
+        .contact-item i { width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--accent-gold); }
+        .map-container { border-radius: var(--radius); overflow: hidden; height: 300px; box-shadow: var(--shadow); }
+
+        /* --- FOOTER --- */
+        footer { background-color: var(--dark-green); color: rgba(255,255,255,0.7); padding: 2rem 0; text-align: center; font-size: 0.9rem; }
+
+        /* --- MODAL --- */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; align-items: center; justify-content: center; padding: 1rem; }
+        .modal.active { display: flex; animation: fadeIn 0.3s; }
+        .modal-content { background: var(--white); padding: 2rem; border-radius: var(--radius); max-width: 500px; width: 100%; text-align: center; position: relative; }
+        .modal-icon { font-size: 4rem; color: var(--primary-green); margin-bottom: 1rem; }
+        .close-modal { position: absolute; top: 10px; right: 15px; font-size: 1.5rem; cursor: pointer; color: var(--text-gray); }
+
+        /* --- ADMIN PANEL --- */
+        #admin-panel { display: none; padding: 2rem 0; background: #f3f4f6; min-height: 100vh; padding-top: 100px; }
+        .admin-table { width: 100%; border-collapse: collapse; background: white; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); margin-top: 1rem; }
+        .admin-table th, .admin-table td { padding: 1rem; text-align: left; border-bottom: 1px solid #e5e7eb; }
+        .admin-table th { background: var(--primary-green); color: white; }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .fade-in-section { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; will-change: opacity, visibility; }
+        .fade-in-section.is-visible { opacity: 1; transform: none; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .mobile-menu-btn { display: block; }
+            .nav-links { position: absolute; top: 80px; left: 0; width: 100%; background: var(--white); flex-direction: column; align-items: center; padding: 2rem 0; gap: 1.5rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); transition: all 0.4s ease-in-out; }
+            .nav-links.active { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+            .hero-content h1 { font-size: 2rem; }
+            .about-grid, .form-row, .contact-wrapper { grid-template-columns: 1fr; }
+            .form-container { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGASI -->
+    <header id="header">
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-mosque"></i>
+                    <span>MA MUHAMMADIYAH 01</span>
+                </div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" class="active">Beranda</a></li>
+                    <li><a href="#tentang">Tentang</a></li>
+                    <li><a href="#info">Informasi</a></li>
+                    <li><a href="#galeri">Galeri</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+                    <li><a href="#daftar" class="btn btn-primary" style="color: white;">Daftar Sekarang</a></li>
+                </ul>
+                <div class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- HERO SECTION -->
+        <section id="home">
+            <div class="container hero-content">
+                <h1>Pendaftaran Siswa Baru<br>MA Muhammadiyah 01 Karangasem</h1>
+                <p>Mencetak Generasi Islami, Cerdas, dan Berakhlak Mulia di Lingkungan Paciran Lamongan yang Asri dan Religius.</p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="#daftar" class="btn btn-primary">Daftar Sekarang</a>
+                    <a href="#tentang" class="btn btn-outline" style="color: white; border-color: white;">Pelajari Lebih Lanjut</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- TENTANG SEKOLAH -->
+        <section id="tentang" class="fade-in-section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Tentang Sekolah</h2>
+                    <p>Mengenal lebih dekat profil MA Muhammadiyah 01 Karangasem</p>
+                </div>
+                <div class="about-grid">
+                    <!-- GAMBAR 1 (Gambar Lapangan/Upacara) -->
+                    <div class="about-img">
+                        <!-- GANTI src DI BAWAH INI DENGAN NAMA FILE GAMBAR 1 ANDA -->
+                        <img src="pasted_image_1776172032268.png" alt="Kegiatan Upacara MA Muhammadiyah 01">
+                    </div>
+                    <div class="about-text">
+                        <h3>Mendidik dengan Hati, Mengarahkan dengan Ilmu</h3>
+                        <p>MA Muhammadiyah 01 Karangasem Paciran Lamongan berkomitmen menyelenggarakan pendidikan berkualitas yang memadukan kurikulum nasional dan nilai-nilai keislaman (Al-Islam Kemuhammadiyahan).</p>
+                        
+                        <div class="visi-misi">
+                            <h4>Visi</h4>
+                            <p>"Terwujudnya lulusan yang beriman, bertaqwa, berprestasi dalam IPTEK, dan berwawasan global."</p>
+                            <br>
+                            <h4>Keunggulan & Ekstrakurikuler</h4>
+                            <ul class="info-list" style="margin-top: 0.5rem;">
+                                <li><i class="fas fa-users"></i> <strong>IPM (Ikatan Pelajar Muhammadiyah)</strong> - Membentuk karakter kader muda.</li>
+                                <li><i class="fas fa-handshake"></i> <strong>Dewan Kerabat</strong> - Organisasi internal santri.</li>
+                                <li><i class="fas fa-futbol"></i> <strong>Futsal</strong> - Mengembangkan bakat olahraga.</li>
+                                <li><i class="fas fa-robot"></i> <strong>Robotika</strong> - Pengembangan sains dan teknologi.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INFORMASI PENDAFTARAN -->
+        <section id="info" class="fade-in-section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Informasi Pendaftaran</h2>
+                    <p>Persiapkan dokumen Anda dan ikuti alur pendaftaran berikut</p>
+                </div>
+                <div class="info-cards">
+                    <div class="info-card">
+                        <i class="fas fa-file-alt info-icon"></i>
+                        <h3>Syarat Pendaftaran</h3>
+                        <ul class="info-list">
+                            <li><i class="fas fa-caret-right"></i> Mengisi Formulir Online</li>
+                            <li><i class="fas fa-caret-right"></i> Fotokopi Ijazah/SKL SMP/MTs</li>
+                            <li><i class="fas fa-caret-right"></i> Fotokopi Kartu Keluarga</li>
+                            <li><i class="fas fa-caret-right"></i> Pas Foto 3x4 (4 lembar)</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-tasks info-icon"></i>
+                        <h3>Alur Pendaftaran</h3>
+                        <ul class="info-list">
+                            <li><i class="fas fa-caret-right"></i> Isi formulir di website</li>
+                            <li><i class="fas fa-caret-right"></i> Konfirmasi via WhatsApp Admin</li>
+                            <li><i class="fas fa-caret-right"></i> Verifikasi Berkas di Sekolah</li>
+                            <li><i class="fas fa-caret-right"></i> Pengumuman & Daftar Ulang</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-calendar-alt info-icon"></i>
+                        <h3>Jadwal Penting</h3>
+                        <ul class="info-list">
+                            <li><i class="fas fa-clock"></i> <strong>Gelombang 1:</strong> Maret - Mei</li>
+                            <li><i class="fas fa-clock"></i> <strong>Gelombang 2:</strong> Juni - Juli</li>
+                            <li><i class="fas fa-map-marker-alt"></i> Tes Potensi Akademik: Offline</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GALERI KEGIATAN -->
+        <section id="galeri" class="fade-in-section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Galeri Kegiatan</h2>
+                    <p>Dokumentasi aktivitas siswa dan lingkungan sekolah</p>
+                </div>
+                <div class="gallery-grid">
+                    
+                    <!-- GAMBAR 2 (Kegiatan Belajar Mengaji) -->
+                    <div class="gallery-item">
+                        <!-- GANTI src DI BAWAH INI DENGAN NAMA FILE GAMBAR 2 ANDA -->
+                        <img src="pasted_image_1776172083773.png" alt="Kegiatan Belajar Agama">
+                        <div class="gallery-caption">Kegiatan Belajar Agama</div>
+                    </div>
+
+                    <!-- GAMBAR 3 (Robotika) -->
+                    <div class="gallery-item">
+                        <!-- GANTI src DI BAWAH INI DENGAN NAMA FILE GAMBAR 3 ANDA -->
+                        <img src="pasted_image_1776172178744.png" alt="Ekstrakurikuler Robotika">
+                        <div class="gallery-caption">Ekstrakurikuler Robotika</div>
+                    </div>
+
+                    <!-- GAMBAR 4 (Kerajinan Tangan) -->
+                    <div class="gallery-item">
+                        <!-- GANTI src DI BAWAH INI DENGAN NAMA FILE GAMBAR 4 ANDA -->
+                        <img src="pasted_image_1776175369305.png" alt="Kerajinan Tangan">
+                        <div class="gallery-caption">Kerajinan Tangan</div>
+                    </div>
+
+                    <!-- GAMBAR 5 (Kegiatan Outdoor/Lainnya) -->
+                    <div class="gallery-item">
+                        <!-- GANTI src DI BAWAH INI DENGAN NAMA FILE GAMBAR 5 ANDA -->
+                        <img src="pasted_image_1776175390595.png" alt="Kegiatan Outdoor">
+                        <div class="gallery-caption">Kegiatan Outdoor Siswa</div>
+                    </div>
+
+                    <!-- GAMBAR 6 (Kegiatan Hari Besar Nasional) -->
+                    <div class="gallery-item">
+                        <!-- GANTI src DI BAWAH INI DENGAN NAMA FILE GAMBAR 6 ANDA -->
+                        <img src="pasted_image_1776175402896.png" alt="Peringatan Hari Besar Nasional">
+                        <div class="gallery-caption">Peringatan Hari Besar Nasional</div>
+                    </div>
+
+                    <!-- GAMBAR 7 (Tim Futsal Juara) -->
+                    <div class="gallery-item">
+                        <!-- GANTI src DI BAWAH INI DENGAN NAMA FILE GAMBAR 7 ANDA -->
+                        <img src="pasted_image_1776175473716.jpg" alt="Tim Futsal MAMSA Juara">
+                        <div class="gallery-caption">Tim Futsal MAMSA Juara</div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- FORMULIR PENDAFTARAN -->
+        <section id="daftar" class="fade-in-section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Formulir Pendaftaran</h2>
+                    <p>Isi data diri calon siswa dengan benar dan lengkap</p>
+                </div>
+                <div class="form-container">
+                    <form id="ppdbForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nama">Nama Lengkap</label>
+                                <input type="text" id="nama" class="form-control" placeholder="Sesuai Ijazah" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="nisn">NISN</label>
+                                <input type="number" id="nisn" class="form-control" placeholder="Nomor Induk Siswa Nasional" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="tempat_lahir">Tempat Lahir</label>
+                                <input type="text" id="tempat_lahir" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="tanggal_lahir">Tanggal Lahir</label>
+                                <input type="date" id="tanggal_lahir" class="form-control" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="alamat">Alamat Lengkap</label>
+                            <textarea id="alamat" class="form-control" rows="3" placeholder="Nama Jalan, RT/RW, Desa, Kecamatan" required></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="asal_sekolah">Asal Sekolah (SMP/MTs)</label>
+                                <input type="text" id="asal_sekolah" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="no_hp">Nomor WhatsApp (Siswa/Ortu)</label>
+                                <input type="tel" id="no_hp" class="form-control" placeholder="08xxxxxxxxxx" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email (Aktif)</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Dokumen Pendukung (Simulasi Upload)</label>
+                            <div style="border: 2px dashed #ccc; padding: 1.5rem; text-align: center; border-radius: var(--radius); color: #666;">
+                                <i class="fas fa-cloud-upload-alt" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                                <p>Klik untuk upload Ijazah & KK (PDF/JPG)</p>
+                                <input type="file" style="display: none;" multiple>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Kirim Pendaftaran</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- KONTAK -->
+        <section id="kontak" class="fade-in-section">
+            <div class="container">
+                <div class="contact-wrapper">
+                    <div class="contact-info">
+                        <h3>Hubungi Kami</h3>
+                        <p style="margin-bottom: 2rem; opacity: 0.9;">Jika ada pertanyaan seputar PPDB, silakan hubungi kami melalui kontak di bawah ini atau kunjungi lokasi sekolah.</p>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Jl. Raya Paciran, Karangasem, Kec. Paciran, Kabupaten Lamongan, Jawa Timur</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>+62 812-3456-7890 (Panitia PPDB)</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@mamuh01karangasem.sch.id</span>
+                        </div>
+                        
+                        <div style="margin-top: 2rem;">
+                            <a href="#" style="margin-right: 15px; font-size: 1.5rem;"><i class="fab fa-facebook"></i></a>
+                            <a href="#" style="margin-right: 15px; font-size: 1.5rem;"><i class="fab fa-instagram"></i></a>
+                            <a href="#" style="margin-right: 15px; font-size: 1.5rem;"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    <div class="map-container">
+                        <!-- Embed Google Maps Dummy -->
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.162663234567!2d112.0067893147734!3d-6.958726994986642!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e77e59e45555555%3A0x5555555555555555!2sPaciran%2C%20Lamongan%2C%20East%20Java!5e0!3m2!1sen!2sid!4v1620000000000!5m2!1sen!2sid" 
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 MA Muhammadiyah 01 Karangasem Paciran Lamongan. All Rights Reserved.</p>
+            <p style="font-size: 0.8rem; margin-top: 0.5rem;">Dikembangkan untuk Kemajuan Pendidikan Islam</p>
+            <button id="adminBtn" style="background:none; border:none; color: rgba(255,255,255,0.3); font-size: 0.7rem; cursor: pointer; margin-top: 1rem;">Admin Login</button>
+        </div>
+    </footer>
+
+    <!-- SUCCESS MODAL -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3 style="color: var(--primary-green); margin-bottom: 1rem;">Pendaftaran Berhasil!</h3>
+            <p style="margin-bottom: 1.5rem;">Terima kasih, data Anda telah kami terima. Silakan konfirmasi pendaftaran melalui WhatsApp Admin.</p>
+            <a href="#" id="waLink" target="_blank" class="btn btn-primary">
+                <i class="fab fa-whatsapp"></i> Konfirmasi via WhatsApp
+            </a>
+        </div>
+    </div>
+
+    <!-- ADMIN PANEL (SIMULASI) -->
+    <div id="admin-panel">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h2>Dashboard Admin PPDB</h2>
+                <button onclick="logoutAdmin()" class="btn btn-outline" style="background: white;">Logout</button>
+            </div>
+            
+            <div style="background: white; padding: 1.5rem; border-radius: var(--radius); box-shadow: var(--shadow);">
+                <h3>Data Pendaftar Masuk</h3>
+                <div style="overflow-x: auto;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Lengkap</th>
+                                <th>Asal Sekolah</th>
+                                <th>No. HP</th>
+                                <th>Tanggal Daftar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminTableBody">
+                            <tr>
+                                <td colspan="5" style="text-align: center;">Belum ada data pendaftar.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. NAVIGATION & SCROLL EFFECT ---
+        const header = document.getElementById('header');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1)';
+                header.style.height = '70px';
+            } else {
+                header.style.boxShadow = 'none';
+                header.style.height = '80px';
+            }
+        });
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // --- 2. SCROLL ANIMATION ---
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) { entry.target.classList.add('is-visible'); }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-section').forEach(section => { observer.observe(section); });
+
+        // --- 3. FORM HANDLING ---
+        const form = document.getElementById('ppdbForm');
+        const modal = document.getElementById('successModal');
+        const closeModal = document.querySelector('.close-modal');
+        const waLink = document.getElementById('waLink');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = {
+                nama: document.getElementById('nama').value,
+                nisn: document.getElementById('nisn').value,
+                tempat_lahir: document.getElementById('tempat_lahir').value,
+                tanggal_lahir: document.getElementById('tanggal_lahir').value,
+                alamat: document.getElementById('alamat').value,
+                asal_sekolah: document.getElementById('asal_sekolah').value,
+                no_hp: document.getElementById('no_hp').value,
+                email: document.getElementById('email').value,
+                tanggal_daftar: new Date().toLocaleDateString('id-ID')
+            };
+            saveStudentData(formData);
+            const message = `Halo Admin, saya sudah mendaftar online.%0A%0ANama: ${formData.nama}%0AAsal Sekolah: ${formData.asal_sekolah}%0ANo HP: ${formData.no_hp}%0A%0AMohon konfirmasi selanjutnya. Terima kasih.`;
+            waLink.href = `https://wa.me/6281234567890?text=${message}`;
+            modal.classList.add('active');
+            form.reset();
+        });
+
+        closeModal.addEventListener('click', () => { modal.classList.remove('active'); });
+        window.onclick = function(event) { if (event.target == modal) { modal.classList.remove('active'); } }
+
+        function saveStudentData(data) {
+            let students = JSON.parse(localStorage.getItem('ppdb_students')) || [];
+            students.push(data);
+            localStorage.setItem('ppdb_students', JSON.stringify(students));
+        }
+
+        // --- 4. ADMIN PANEL ---
+        const adminBtn = document.getElementById('adminBtn');
+        const adminPanel = document.getElementById('admin-panel');
+        const mainContent = document.getElementById('main-content');
+        const adminTableBody = document.getElementById('adminTableBody');
+
+        adminBtn.addEventListener('click', () => {
+            const password = prompt("Masukkan Password Admin (Demo: admin123):");
+            if (password === 'admin123') { showAdminPanel(); }
+            else if (password !== null) { alert("Password salah!"); }
+        });
+
+        function showAdminPanel() {
+            mainContent.style.display = 'none';
+            document.querySelector('footer').style.display = 'none';
+            adminPanel.style.display = 'block';
+            loadAdminData();
+        }
+
+        function logoutAdmin() {
+            adminPanel.style.display = 'none';
+            mainContent.style.display = 'block';
+            document.querySelector('footer').style.display = 'block';
+        }
+
+        function loadAdminData() {
+            let students = JSON.parse(localStorage.getItem('ppdb_students')) || [];
+            adminTableBody.innerHTML = '';
+            if (students.length === 0) {
+                adminTableBody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 2rem;">Belum ada data pendaftar.</td></tr>';
+                return;
+            }
+            students.forEach((student, index) => {
+                const row = `<tr><td>${index + 1}</td><td><strong>${student.nama}</strong><br><small>${student.nisn}</small></td><td>${student.asal_sekolah}</td><td>${student.no_hp}</td><td>${student.tanggal_daftar}</td></tr>`;
+                adminTableBody.innerHTML += row;
+            });
+        }
+    </script>
+</body>
+</html>
